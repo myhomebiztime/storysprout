@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ef">
+  <meta name="description" content="A calm, bilingual story-reading app for children and families.">
+  <title>StorySprout — little stories, bright ideas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="StorySprout home"><span class="brand-mark">✿</span><span>StorySprout</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home" data-i18n="navHome">Stories</button>
+      <button class="nav-link" data-view="progress" data-i18n="navProgress">My garden</button>
+      <button class="nav-link" data-view="math" data-i18n="navMath">Math play</button>
+      <button class="nav-link parent-link" data-view="parents" data-i18n="navParents">For grown-ups</button>
+    </nav>
+    <div class="language-switch" aria-label="Choose language">
+      <button class="lang active" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang" data-lang="ms" aria-pressed="false">BM</button>
+    </div>
+  </header>
+
+  <main id="app" class="shell">
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">A little reading adventure</p>
+          <h1 data-i18n="heroTitle">Pick a story.<br><span>Grow an idea.</span></h1>
+          <p class="hero-text" data-i18n="heroText">Short, gentle stories made for curious readers. Read by yourself or listen along.</p>
+          <div class="hero-actions"><button id="continueBtn" class="button button-primary" data-i18n="continue">Continue reading</button><span class="tiny-note" data-i18n="noAccount">No account needed · progress stays here</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="book-art"><span>✦</span><i></i><b></b></div><div class="flower flower-one">✿</div><div class="flower flower-two">✿</div></div>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="today">Today’s story shelf</p><h2 data-i18n="pickStory">What shall we read?</h2></div><span id="readCount" class="count-pill">0 stories read</span></div>
+      <div id="storyGrid" class="story-grid" aria-live="polite"></div>
+
+      <section class="promise-strip">
+        <div class="promise-icon">☼</div><div><h3 data-i18n="gentleTitle">A calm place to practise</h3><p data-i18n="gentleText">No ads, public profiles, or chat. Just stories, listening and little wins.</p></div>
+        <div class="promise-points"><span>✓ <span data-i18n="pointOne">Read at your pace</span></span><span>✓ <span data-i18n="pointTwo">Listen out loud</span></span><span>✓ <span data-i18n="pointThree">Keep progress on this device</span></span></div>
+      </section>
+    </section>
+
+    <section id="storyView" class="view hidden">
+      <button class="back-button" data-view="home">← <span data-i18n="backStories">Back to stories</span></button>
+      <article id="storyArticle" class="reader"></article>
+    </section>
+
+    <section id="progressView" class="view hidden">
+      <div class="page-intro"><p class="eyebrow" data-i18n="gardenEyebrow">Your reading garden</p><h1 data-i18n="gardenTitle">Look what you’ve grown.</h1><p data-i18n="gardenText">Every story adds a new leaf. Your progress stays on this device.</p></div>
+      <div class="garden-card"><div id="gardenPlant" class="garden-plant" aria-hidden="true">🌱</div><div><span id="gardenCount" class="big-number">0</span><span class="big-label" data-i18n="storiesFinished">stories finished</span><p id="gardenMessage" class="garden-message"></p></div></div>
+      <div class="math-progress-note">🌟 <strong id="progressMathStars">0</strong> <span data-i18n="starsEarned">stars earned</span> · <span data-i18n="fromMathGames">from Math Garden games</span></div>
+      <section id="moonGardenCard" class="moon-garden-card hidden"><div id="moonGardenArt" class="moon-garden-art" aria-hidden="true">🌷</div><div class="moon-garden-copy"><span class="moon-badge" data-i18n="moonBadge">Moon Garden Explorer</span><h2 data-i18n="moonUnlockedTitle">Moon Garden unlocked!</h2><p id="plantChoiceSummary" data-i18n="moonCardText">Your 100-star reward is here: a bonus story and a plant for your Moon Garden.</p><button id="changePlant" class="button button-soft" data-i18n="changePlant">Choose another plant</button></div></section>
+      <h2 data-i18n="finishedShelf">Stories you finished</h2><div id="finishedList" class="finished-list"></div>
+      <button id="resetProgress" class="text-button" data-i18n="reset">Reset reading progress</button>
+    </section>
+
+    <section id="mathView" class="view hidden">
+      <div class="math-hero">
+        <div><p class="eyebrow" data-i18n="mathEyebrow">Tiny challenges, big brain power</p><h1 data-i18n="mathTitle">Welcome to the<br><span>Math Garden!</span></h1><p data-i18n="mathIntro">Pick a game, solve five cheerful puzzles, and earn stars for your garden. No timer—take your time.</p></div>
+        <div class="math-sun" aria-hidden="true">🌞<span>✦</span></div>
+      </div>
+      <div class="math-scorebar"><span>⭐ <strong id="mathStars">0</strong> <span data-i18n="starsEarned">stars earned</span></span><span data-i18n="playAnytime">Play as often as you like</span></div>
+      <div id="mathMenu">
+        <div class="section-heading math-heading"><div><p class="eyebrow" data-i18n="chooseGame">Choose a game</p><h2 data-i18n="mathPick">What shall we practise?</h2></div></div>
+        <div class="math-games">
+          <button class="math-game game-add" data-mode="add"><span class="game-emoji">🍓</span><span class="game-title" data-i18n="addGame">Berry Basket</span><span class="game-copy" data-i18n="addDesc">Add little groups together.</span><span class="game-arrow" data-i18n="playGame">Play →</span></button>
+          <button class="math-game game-sub" data-mode="subtract"><span class="game-emoji">🐛</span><span class="game-title" data-i18n="subGame">Wiggly Takeaway</span><span class="game-copy" data-i18n="subDesc">See how many are left.</span><span class="game-arrow" data-i18n="playGame">Play →</span></button>
+          <button class="math-game game-times" data-mode="times"><span class="game-emoji">🌼</span><span class="game-title" data-i18n="timesGame">Flower Times</span><span class="game-copy" data-i18n="timesDesc">Grow your 2, 5 and 10 times tables.</span><span class="game-arrow" data-i18n="playGame">Play →</span></button>
+        </div>
+      </div>
+      <div id="mathRound" class="math-round hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="parentsView" class="view hidden">
+      <div class="page-intro parent-intro"><p class="eyebrow" data-i18n="parentEyebrow">A note for grown-ups</p><h1 data-i18n="parentTitle">Make reading feel easy to return to.</h1><p data-i18n="parentText">StorySprout is a small, quiet reading space for families who want a few lovely minutes with a story each day.</p></div>
+      <div class="parent-grid">
+        <article class="info-card"><span class="card-icon">📚</span><h2 data-i18n="whatInside">What’s inside</h2><p data-i18n="insideText">Original short stories, English and Bahasa Melayu, optional read-aloud, and a one-question check-in after each story.</p></article>
+        <article class="info-card"><span class="card-icon">🔒</span><h2 data-i18n="privacyFirst">Privacy by default</h2><p data-i18n="privacyText">This demo has no sign-in, ads, analytics, or checkout. Reading progress is stored in this browser only.</p></article>
+      </div>
+      <section class="offer-card"><div><p class="eyebrow" data-i18n="futureLabel">A possible next step</p><h2 data-i18n="storyPacks">Themed story packs</h2><p data-i18n="packsText">A family could buy a self-serve bundle of extra stories—such as animals, courage or nature—and unlock it immediately.</p></div><div class="offer-note"><span class="offer-tag" data-i18n="notLive">Not for sale in this demo</span><p data-i18n="validateFirst">First, ask a few parents which pack they would actually use. Add checkout only after you have original content and a clear privacy plan.</p></div></section>
+      <p class="parent-footnote" data-i18n="parentGateNote">Any real purchase, external link or account feature for children should sit in a grown-up area and follow the app store’s family rules.</p>
+    </section>
+  </main>
+
+  <div id="moonRewardModal" class="reward-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="moonModalTitle">
+    <section class="reward-modal"><div class="reward-moon" aria-hidden="true">🌙✨🌙</div><p class="eyebrow" data-i18n="moonCelebration">A 100-star surprise!</p><h2 id="moonModalTitle" data-i18n="moonUnlockedTitle">Moon Garden unlocked!</h2><p data-i18n="moonCongrats">You grew 100 stars! Pick a Moon Garden plant to celebrate.</p><p class="choice-hint" data-i18n="moonChoiceHint">Choose one plant. You can change it any time.</p>
+      <div class="plant-choices"><button type="button" data-plant="moonflower"><span>🌷</span><b data-i18n="moonFlower">Moonflower</b></button><button type="button" data-plant="fern"><span>🌿</span><b data-i18n="moonFern">Glow fern</b></button><button type="button" data-plant="lily"><span>🌸</span><b data-i18n="moonLily">Star lily</b></button></div>
+      <button id="moonContinue" class="button button-primary" data-i18n="moonContinue">Let it grow!</button>
+    </section>
+  </div>
+
+  <footer class="footer"><span>StorySprout</span><span data-i18n="footerNote">A small reading garden · Demo</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "StorySprout — Little Stories, Bright Ideas",
+  "short_name": "StorySprout",
+  "description": "A calm bilingual story-reading space for families.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff9ef",
+  "theme_color": "#fff9ef",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
